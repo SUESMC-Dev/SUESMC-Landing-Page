@@ -15,6 +15,8 @@
     --secondary-text-color: #292929;
     --scrollbar-bg-color: #ccc;
     --scrollbar-color: #aaa;
+    --footer-text-color: #292929;
+    --footer-bg-color: #f5f5f5;
     --sjtu-red-color: #af3741;
     --suesmc-blue-color: #31519d;
     --light-visible: 1;
@@ -30,6 +32,8 @@
     --secondary-text-color:#bbbbbb;
     --scrollbar-bg-color: #211919;
     --scrollbar-color: #1f1616;
+    --footer-text-color: #bbbbbb;
+    --footer-bg-color: black;
     --sjtu-red-color: #a72139;
     --suesmc-blue-color: #31519d;
     --light-visible: 0;
@@ -269,7 +273,8 @@ code {
     text-align: center;
     font-size: 12px;
 
-    color: var(--secondary-text-color);
+    color: var(--footer-text-color);
+    background-color: var(--footer-bg-color);
     border-top: 1px solid var(--primary-border-color);
 
     display: flex;

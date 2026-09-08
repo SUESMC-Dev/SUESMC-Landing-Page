@@ -1,6 +1,7 @@
 .basic-card .ant-typography:first-of-type {
     margin-top: -4px;
     margin-bottom: 8px;
+    color: var(--primary-text-color);
     font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
 }
 
@@ -12,7 +13,7 @@
 .home-title .ant-typography {
     margin-top: 0vh;
     margin-bottom: 1vh;
-    font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', 'Segoe UI', 'Roboto', 'Oxygen','Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Trebuchet MS', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
     line-height: 1.5;
 }
 
@@ -21,21 +22,33 @@
 }
 
 :root {
-    .ant-btn {
+    .ant-btn.ant-btn-variant-outlined {
         background: var(--card-light);
+
+        &:hover {
+            background: var(--card-light);
+        }
     }
 }
 
-:root.theme-dark{
-    .ant-btn {
+:root.theme-dark {
+    .ant-btn.ant-btn-variant-outlined {
         background: var(--card-dark);
+
+        &:hover {
+            background: var(--card-dark);
+        }
     }
 }
 
 @media (prefers-color-scheme: dark) {
     :root:not(.theme-light) {
-        .ant-btn{
+        .ant-btn.ant-btn-variant-outlined {
             background: var(--card-dark);
+
+            &:hover {
+                background: var(--card-dark);
+            }
         }
     }
 }
