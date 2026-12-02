@@ -16,6 +16,8 @@ export interface Page {
     subtitle?: string;
     type: string;
     content: string;
+    htmlLight?: string;
+    htmlDark?: string;
     views_count: number;
     created_at: string;
     updated_at: string;

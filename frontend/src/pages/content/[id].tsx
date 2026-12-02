@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { Layout, Button, Space, Typography, FloatButton, Result, Grid } from "antd";
 import Head from "next/head";
 import { ArrowLeftOutlined, MoonOutlined, SunOutlined, ArrowUpOutlined, LoadingOutlined, ShareAltOutlined, CalendarOutlined } from "@ant-design/icons";
@@ -74,7 +75,9 @@ const DetailPage = ({ pageContent }: DetailPageProps) => {
                     {pageContent && pageContent.type==='article' &&
                     <Space className="page-content" direction="vertical" style={{width: '100%'}}>
                         <Title className="home-title" level={screens.lg ? 2:3}>{pageContent.title}</Title>
-                        <MarkdownRenderer content={pageContent.content}/>
+                        <div dangerouslySetInnerHTML={{
+                            __html: themeCtx.userTheme === 'dark' ? pageContent.htmlDark : pageContent.htmlLight
+                        }}/>
                             <Space direction="horizontal" style={{ color: "#a9a9a9", marginTop: '64px' }} size="large">
                                 <Space direction="horizontal">
                                     <CalendarOutlined />
@@ -132,5 +135,11 @@ export async function getStaticProps({ params }: { params: { id: string } }) {
     const fileContents = fs.readFileSync(filePath, 'utf8');
     const data = JSON.parse(fileContents);
     data.id = parseInt(params.id);
+
+    // Markdown 在构建阶段渲染：浏览器不再下载 react-markdown / rehype-raw 等解析链。
+    // 明暗两套快照随主题切换，避免客户端重新解析。
+    data.htmlLight = renderToStaticMarkup(<MarkdownRenderer content={data.content} theme="light" />);
+    data.htmlDark = renderToStaticMarkup(<MarkdownRenderer content={data.content} theme="dark" />);
+
     return { props: { pageContent: data } };
 }

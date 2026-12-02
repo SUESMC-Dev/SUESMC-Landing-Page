@@ -21,9 +21,10 @@ const rehypeLazyImages = () => (tree: any) => {
   visit(tree);
 };
 
-const MarkdownRenderer = ({content} : any) =>{
+const MarkdownRenderer = ({content, theme: forcedTheme} : { content: any; theme?: string }) =>{
 
     const themeCtx = useContext(ThemeContext);
+    const activeTheme = forcedTheme ?? themeCtx.userTheme;
 
     const externalRender = {
         // replace html button to antd.Button
@@ -49,9 +50,9 @@ const MarkdownRenderer = ({content} : any) =>{
     };
 
     return(
-        <div style={{ wordWrap: 'break-word', overflowWrap: 'break-word'}} className={themeCtx.userTheme}>
+        <div style={{ wordWrap: 'break-word', overflowWrap: 'break-word'}} className={activeTheme}>
         <ReactMarkdown
-            className={'markdown-body-' + (themeCtx.userTheme === 'dark' ? 'dark' : 'light')}
+            className={'markdown-body-' + (activeTheme === 'dark' ? 'dark' : 'light')}
             remarkPlugins={[remarkGfm, remarkHtml]}
             rehypePlugins={[rehypeRaw, rehypeLazyImages]}
             skipHtml={false}
