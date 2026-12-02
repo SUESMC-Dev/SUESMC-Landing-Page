@@ -7,7 +7,7 @@
         "card_color_light": "#eeeeee",
         "card_color_dark": "#333333",
         "url": "https://www.mualliance.cn/archives/577",
-        "logo_url": "/assets/muaball.png",
+        "logo_url": "/assets/muaball.webp",
         "banner_url": ""
     },
     {
@@ -18,7 +18,7 @@
         "card_color_light": "#E7FFEB",
         "card_color_dark": "#1d3001",
         "url": "https://map.suesmc.ltd/",
-        "logo_url": "/assets/bluemap.png",
+        "logo_url": "/assets/bluemap.webp",
         "banner_url": ""
     },
     {
@@ -29,7 +29,7 @@
         "card_color_light": "#FFFFE9",
         "card_color_dark": "#302701",
         "url": "https://user.suesmc.ltd/",
-        "logo_url": "/assets/usercenter.png",
+        "logo_url": "/assets/usercenter.webp",
         "banner_url": ""
     },
     {

@@ -1,13 +1,10 @@
 import { useContext } from "react";
 import Head from "next/head";
-import Image from 'next/image';
 import { FloatButton, Grid, Layout } from "antd";
 import { MoonOutlined, SunOutlined, GithubOutlined } from "@ant-design/icons";
 import HomeCardList from "@/components/home-card-list";
 import ThemeContext from '@/contexts/theme';
 import { PageEntry } from '@/models/page';
-import BgLight from '../../assets/bg-light.png';
-import BgDark from '../../assets/bg-dark.png';
 
 const { useBreakpoint } = Grid;
 const { Header, Footer, Content, Sider } = Layout;
@@ -22,24 +19,10 @@ export default function HomePage({ pages }: HomePageProps) {
 
   const renderBackgroundLayer = () => (
     <div className="bg-image-layer" aria-hidden="true">
-      <div className={`theme-background-image light-visible`}>
-        <Image src={BgLight}
-          alt=""
-          unoptimized
-          layout="fill"
-          objectFit="cover"
-        />
-      </div>
-      <div className={`theme-background-image dark-visible`}>
-        <Image src={BgDark}
-          alt=""
-          unoptimized
-          layout="fill"
-          objectFit="cover"
-        />
-      </div>
-      <div className={`theme-gradient-overlay light-visible`}></div>
-      <div className={`theme-gradient-overlay dark-visible`}></div>
+      <div className="theme-background-image light-visible"></div>
+      <div className="theme-background-image dark-visible"></div>
+      <div className="theme-gradient-overlay light-visible"></div>
+      <div className="theme-gradient-overlay dark-visible"></div>
     </div>
   );
 

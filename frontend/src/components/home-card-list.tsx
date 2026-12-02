@@ -4,7 +4,7 @@ import Image from 'next/image';
 import BasicCard from "@/components/basic-card";
 import ThemeContext from '@/contexts/theme';
 import { PageEntry } from '@/models/page';
-import SUESMCIcon from '../../assets/mcclub.png';
+import SUESMCIcon from '../../assets/mcclub.webp';
 
 const { Title } = Typography;
 

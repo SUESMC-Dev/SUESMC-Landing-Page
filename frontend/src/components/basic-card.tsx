@@ -44,8 +44,9 @@ const BasicCard: React.FC<BasicCardProps> = ({
         <Button className="container basic-card" style={{...style, ...cardVar}}>
             <div style={{width: '100%'}}>
                 {banner_url && <div className="card-banner-img">
-                    <Image src={banner_url} 
+                    <Image src={banner_url}
                         alt="Card Banner" unoptimized layout="fill" objectFit="cover"
+                        loading="lazy"
                     /></div>}
                 <Space size="middle" className="card-content">
                     {logo_url && <Image src={logo_url} alt="Logo" className="logo" width={50} height={50} unoptimized/>}

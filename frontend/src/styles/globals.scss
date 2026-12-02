@@ -191,17 +191,33 @@ code {
     pointer-events: none;
 }
 
+/* 仅当前主题的容器参与渲染，浏览器因此只下载对应的一张背景图。 */
 .theme-background-image {
     position: absolute;
     inset: 0;
-    opacity: 0;
-    transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+    background-size: cover;
+    background-position: center;
+
+    &.light-visible {
+        display: block;
+        background-image: url('/assets/bg-light.webp');
+    }
+
+    &.dark-visible {
+        display: none;
+        background-image: url('/assets/bg-dark.webp');
+    }
 }
 
-.theme-background-image > span {
-    position: absolute !important;
-    inset: 0 !important;
+@media (prefers-color-scheme: dark) {
+    :root:not(.theme-light) .theme-background-image.light-visible { display: none; }
+    :root:not(.theme-light) .theme-background-image.dark-visible { display: block; }
 }
+
+:root.theme-dark .theme-background-image.light-visible { display: none; }
+:root.theme-dark .theme-background-image.dark-visible { display: block; }
+:root.theme-light .theme-background-image.light-visible { display: block; }
+:root.theme-light .theme-background-image.dark-visible { display: none; }
 
 .theme-gradient-overlay {
     position: absolute;
