@@ -4,9 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && next-sitemap && node scripts/extract-styles.mjs",
-    "start": "next start",
-    "lint": "next lint"
+    "build": "next build --webpack && next-sitemap && node scripts/extract-styles.mjs",
+    "start": "next start"
   },
   "dependencies": {
     "@ant-design/cssinjs": "^1.20.0",
@@ -14,7 +13,7 @@
     "antd": "^5.16.4",
     "axios": "^1.6.8",
     "color": "^4.2.3",
-    "next": "13.5.4",
+    "next": "^16.4.6",
     "next-sitemap": "^4.2.3",
     "react": "^18",
     "react-dom": "^18",
