@@ -1,5 +1,6 @@
+'use client';
+
 import { useContext } from "react";
-import Head from "next/head";
 import { FloatButton, Grid, Layout } from "antd";
 import { MoonOutlined, SunOutlined, GithubOutlined } from "@ant-design/icons";
 import HomeCardList from "@/components/home-card-list";
@@ -28,15 +29,6 @@ export default function HomePage({ pages }: HomePageProps) {
 
   return (
     <>
-      <Head>
-        <title>程园我的世界社 - SUESMC</title>
-        <meta name="description" content="程园我的世界社！上海工程技术大学 Minecraft 社团官方网站，提供社团介绍、服务器连接、用户中心等服务。" />
-        <meta name="keywords" content="SUESMC, 程园我的世界社, 上海工程技术大学, Minecraft, 社团, 服务器, 游戏" />
-        <meta property="og:title" content="程园我的世界社 - SUESMC" />
-        <meta property="og:description" content="程园我的世界社！上海工程技术大学 Minecraft 社团官方网站，提供社团介绍、服务器连接、用户中心等服务。" />
-        <meta property="og:image" content="/assets/suesmc.png" />
-        <meta property="og:url" content="https://suesmc.ltd" />
-      </Head>
       <Layout className={screens.lg ? "lp-layout desktop" : "lp-layout"}>
         <Header className="layout-header">
           {renderBackgroundLayer()}
@@ -54,11 +46,11 @@ export default function HomePage({ pages }: HomePageProps) {
           <div>改编自 <a href="https://mc.sjtu.cn/welcome/">SJMC-Landing-Page</a></div>
         </Footer>
       </Layout>
-      <FloatButton.Group 
+      <FloatButton.Group
           shape="square"
           style={screens.lg ? { bottom: 60, right: 30 } : { bottom: 48, right: 20 }}
       >
-          {screens.lg && <FloatButton 
+          {screens.lg && <FloatButton
               icon={<GithubOutlined />}
               href="https://github.com/UNIkeEN/SJMC-Landing-Page"
               target="_blank"
@@ -70,14 +62,4 @@ export default function HomePage({ pages }: HomePageProps) {
       </FloatButton.Group>
     </>
   );
-}
-
-import * as fs from 'fs';
-import path from 'path';
-
-export async function getStaticProps() {
-    const filePath = path.join(process.cwd(), './public/api/list-pages/index.json');
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    const pages = JSON.parse(fileContents);
-    return { props: { pages } };
 }

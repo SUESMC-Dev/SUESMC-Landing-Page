@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, useEffect, useContext, useState } from 'react';
 import { ConfigProvider, theme } from 'antd';
 import { CodeOutlined } from '@ant-design/icons';

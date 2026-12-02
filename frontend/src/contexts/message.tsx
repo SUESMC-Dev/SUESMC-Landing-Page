@@ -1,3 +1,5 @@
+'use client';
+
 import { LayoutProps } from '@/models/layout';
 import { message } from 'antd';
 import { createContext } from 'react';

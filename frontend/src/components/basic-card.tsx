@@ -1,8 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
 import { Button, Space, Typography } from 'antd';
-import Color from 'color';
-import Link from 'next/link';
 
 const { Title, Paragraph } = Typography;
 
@@ -37,7 +35,7 @@ const BasicCard: React.FC<BasicCardProps> = ({
     } as React.CSSProperties;
     
     return (
-    <Link
+    <a
         href={content_type === 'article' ? `/content/${id}` : (url || '/')}
         target={content_type === 'link' ? '_blank' : '_self'}
     >
@@ -57,7 +55,7 @@ const BasicCard: React.FC<BasicCardProps> = ({
                 </Space>
             </div>
         </Button>
-    </Link>
+    </a>
     )
 }
 
